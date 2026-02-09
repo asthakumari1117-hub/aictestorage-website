@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Azure Image Upload App</title>
+</head>
+<body>
+  <h2>Upload Image to Azure Blob Storage</h2>
+
+  <input type="file" id="fileInput" />
+  <button onclick="uploadImage()">Upload</button>
+
+  <p id="status"></p>
+  <img id="preview" width="300" />
+
+  <script>
+    // Container URL: https://<storage-account-name>.blob.core.windows.net/<container-name>
+    const containerURL = "https://aictestorage2.blob.core.windows.net/images/";
+    const sasToken = "?sv=2024-11-04&ss=bfqt&srt=co&sp=rwdlacupiytfx&se=2026-02-09T14:20:12Z&st=2026-02-09T06:05:12Z&spr=https&sig=LuGtsXIgGXROx3PSN%2Fvh0z6yUsa9rqW%2FwXJ8%2BrnX1gw%3D";
+    async function uploadImage() {
+      const file = document.getElementById("fileInput").files[0];
+      if (!file) return alert("Select an image");
+
+      const uploadURL = containerURL + file.name + sasToken;
+
+      const response = await fetch(uploadURL, {
+        method: "PUT",
+        headers: {
+          "x-ms-blob-type": "BlockBlob",
+          "Content-Type": file.type
+        },
+        body: file
+      });
+
+      if (response.ok) {
+        document.getElementById("status").innerText = "Upload successful!";
+        document.getElementById("preview").src = containerURL + file.name;
+      } else {
+        document.getElementById("status").innerText = "Upload failed";
+      }
+    }
+  </script>
+</body>
+</html>
