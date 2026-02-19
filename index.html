@@ -14,8 +14,8 @@
 
   <script>
     // Container URL: https://<storage-account-name>.blob.core.windows.net/<container-name>
-    const containerURL = "https://aictestorage2.blob.core.windows.net/images/";
-    const sasToken = "?sv=2024-11-04&ss=bfqt&srt=co&sp=rwdlacupiytfx&se=2026-02-09T14:20:12Z&st=2026-02-09T06:05:12Z&spr=https&sig=LuGtsXIgGXROx3PSN%2Fvh0z6yUsa9rqW%2FwXJ8%2BrnX1gw%3D";
+    const containerURL = "https://aictestorage2.blob.core.windows.net/images?sp=rcw&st=2026-02-19T08:49:35Z&se=2026-02-20T17:04:35Z&spr=https&sv=2024-11-04&sr=c&sig=YvtW8hgpPXHtNFWuCgnCaDjwDHbQ%2FelCfZlUYTqv1KU%3D";
+    const sasToken = "?sp=rcw&st=2026-02-19T08:49:35Z&se=2026-02-20T17:04:35Z&spr=https&sv=2024-11-04&sr=c&sig=YvtW8hgpPXHtNFWuCgnCaDjwDHbQ%2FelCfZlUYTqv1KU%3D";
     async function uploadImage() {
       const file = document.getElementById("fileInput").files[0];
       if (!file) return alert("Select an image");
@@ -41,3 +41,4 @@
   </script>
 </body>
 </html>
+
